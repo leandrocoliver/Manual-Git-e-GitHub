@@ -163,12 +163,36 @@ git push
 
 ---
 
+## 🔄 Atualização Antes de Criar ou Unir Branches
+
+Antes de criar uma nova branch ou realizar um merge, **sempre atualize o projeto** para evitar conflitos.
+
+```bash
+git pull
+```
+
+> Esse comando atualiza a branch atual com a versão mais recente do repositório remoto.
+
+Fluxo recomendado:
+
+1. Atualizar a branch principal
+2. Unir a branch temporária na principal
+3. Enviar as alterações
+
+```bash
+git merge nome-da-branch
+git push
+```
+
+---
+
 ## 🔀 Merge de Branches
 
 Volte para a branch principal:
 
 ```bash
 git checkout master
+git pull
 ```
 
 Execute o merge:
@@ -179,6 +203,44 @@ git push
 ```
 
 ---
+
+## 🔁 Pull Request (PR)
+
+O **Pull Request** é utilizado quando outra pessoa precisa revisar e aprovar as alterações.
+
+Fluxo comum:
+
+1. Criar uma branch
+2. Realizar commits
+3. Enviar a branch para o GitHub
+4. Abrir um Pull Request pelo site do GitHub
+5. Após aprovação, realizar o merge
+
+---
+
+## 🚫 Git Ignore (.gitignore)
+
+Utilizado para ignorar arquivos ou pastas que **não devem ser enviados ao repositório**.
+
+Criar o arquivo `.gitignore`:
+
+```bash
+touch .gitignore
+```
+
+Exemplos de uso:
+
+```txt
+node_modules/
+.env
+foto.png
+```
+
+- Use `/` para indicar pastas
+- Use apenas o nome para arquivos específicos
+
+---
+
 
 ## 📌 Boas Práticas
 
@@ -197,6 +259,90 @@ Este projeto é livre para estudo e uso pessoal.
 ## ✍️ Autor
 
 Leandro Oliveira
+
+---
+
+## ⚡ Cheat Sheet Git (Consulta Rápida)
+
+Use este resumo para o dia a dia, quando precisar relembrar comandos rapidamente.
+
+---
+
+### 🔧 Configuração Inicial
+
+```bash
+git init
+git config --global user.name "Seu Nome"
+git config --global user.email "seu@email.com"
+```
+
+---
+
+### 📂 Status e Versionamento
+
+```bash
+git status
+git add nome-do-arquivo
+git add .
+git commit -m "mensagem"
+```
+
+---
+
+### 🌐 Repositório Remoto
+
+```bash
+git remote add origin URL_DO_REPOSITORIO
+git pull
+git push
+git push --set-upstream origin master
+```
+
+---
+
+### 🌱 Branches
+
+```bash
+git branch
+git branch nome-da-branch
+git checkout nome-da-branch
+git checkout master
+git merge nome-da-branch
+```
+
+---
+
+### 🔁 Pull Request (Resumo)
+
+```text
+1. Criar branch
+2. Commitar alterações
+3. Push da branch
+4. Abrir Pull Request no GitHub
+5. Após aprovação → Merge
+```
+
+---
+
+### 🚫 .gitignore
+
+```bash
+touch .gitignore
+```
+
+```txt
+node_modules/
+.env
+arquivo.log
+```
+
+---
+
+### ⚠️ Comandos Perigosos (Use com Cuidado)
+
+```bash
+git reset --hard ID_DO_COMMIT
+```
 
 ---
 
