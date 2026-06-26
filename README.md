@@ -64,6 +64,15 @@ Configuração necessária apenas uma vez na máquina:
 git config --global user.email "seu-email@email.com"
 git config --global user.name "Seu Nome"
 ```
+ **Observação**
+
+Durante a instalação do Git, foi selecionada a opção **"Override the default branch name for new repositories"**, definindo `main` como branch padrão para novos repositórios.
+
+Caso essa opção não seja selecionada durante a instalação, o mesmo resultado pode ser obtido com o comando:
+
+```bash
+git config --global init.defaultBranch main
+```
 
 ---
 
@@ -90,7 +99,7 @@ git remote add origin https://github.com/usuario/nome-do-repositorio.git
 Primeiro envio:
 
 ```bash
-git push --set-upstream origin master
+git push -u origin main
 ```
 
 Envios seguintes:
