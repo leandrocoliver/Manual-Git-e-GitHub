@@ -31,7 +31,7 @@ git commit -m "mensagem"
 git remote add origin URL_DO_REPOSITORIO
 git pull
 git push
-git push --set-upstream origin master
+git push -u origin main
 ```
 
 ---
